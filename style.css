@@ -4,7 +4,7 @@
 body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 system-ui,-apple-system,sans-serif}
 main,header,footer{max-width:44rem;margin:0 auto;padding:0 1.25rem}
 header{padding-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;row-gap:.6rem}
-header a.logo{font-weight:800;font-size:2rem;line-height:1;letter-spacing:.01em;color:var(--logo);text-decoration:none}header a.logo:hover{text-decoration:underline}
+header a.logo{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;font-size:2rem;line-height:1;letter-spacing:.01em;color:var(--logo);text-decoration:none}header a.logo:hover{text-decoration:underline}
 .lang{font-size:.85rem}.lang a{margin-left:.6rem;text-decoration:none;color:var(--mut)}.lang a.cur{color:var(--fg);font-weight:700}.lang a:hover{color:var(--ac)}
 nav{flex-basis:100%;order:3;display:flex;flex-wrap:wrap}nav a:first-child{margin-left:0}
 nav a{margin-left:1rem}
