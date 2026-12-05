@@ -17,3 +17,7 @@ h2{font-size:1.25rem;margin:2rem 0 .5rem}
 .badge b{display:block;color:var(--fg);font-size:1rem}
 footer{padding:2rem 1.25rem 3rem;color:var(--mut);font-size:.9rem}
 ul{padding-left:1.2rem}
+h1.app{display:flex;align-items:center;gap:.8rem}h1.app img{border-radius:14px}
+.hero{width:100%;height:auto;border-radius:14px;margin:1rem 0}
+.shots{display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.5rem;margin:1.5rem 0}
+.shots img{flex:0 0 auto;width:42%;max-width:220px;height:auto;border-radius:12px;scroll-snap-align:start}
