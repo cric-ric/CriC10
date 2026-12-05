@@ -28,3 +28,4 @@ h1.app{display:flex;align-items:center;gap:.8rem}h1.app img{border-radius:14px}
 .appcard h2{margin:0}
 .appcard p{margin:.3rem 0}
 .appcard .shotimg{display:block;width:100%;max-width:200px;height:auto;border-radius:12px;margin:.8rem 0}
+div.ic0{flex:none;width:64px;height:64px;border-radius:14px;background:var(--line);color:var(--mut);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.4rem}
