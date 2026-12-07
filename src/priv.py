@@ -123,3 +123,6 @@ C={
  sec="Los datos enviados por internet van cifrados (HTTPS). Si una brecha de seguridad afectara a tus datos, informaríamos a las autoridades y, cuando sea necesario, a ti, como exige la ley.",
  chg="Actualizaremos esta página si la aplicación cambia su forma de tratar los datos."),
 }
+
+from mycairn import PM
+P["mycairn"]=PM

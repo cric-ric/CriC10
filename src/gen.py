@@ -24,18 +24,20 @@ def foot(l): u=UI[l]; return f'</main>\n<footer>© 2026 CriC-10 · <a href="{u["
 def icon(s,cls):
     if os.path.exists(f'{s}/img/icon.png'): return f'<img class="{cls}" src="/{s}/img/icon.png" alt="" width="64" height="64">'
     return f'<div class="{cls}">{e(APPS[s]["name"][:2])}</div>'
+def im(s,n,l):
+    b,x=n.rsplit(".",1); return f"{b}_{l}.{x}" if os.path.exists(f"{s}/img/{b}_{l}.{x}") else n
 def out(l,path,txt):
     d=("" if l=="en" else l+"/")+path; os.makedirs(os.path.dirname(d) or ".",exist_ok=True); open(d,"w").write(txt)
 def page(s,l):
     a=APPS[s];t=a[l];u=UI[l];n=e(a["name"])
-    ex=(f'<link rel="icon" href="/{s}/img/icon.png">' if os.path.exists(f'{s}/img/icon.png') else '')+(f'<meta property="og:image" content="https://cric-10.com/{s}/img/feature.jpg">' if os.path.exists(f'{s}/img/feature.jpg') else '')
+    ex=(f'<link rel="icon" href="/{s}/img/icon.png">' if os.path.exists(f'{s}/img/icon.png') else '')+(f'<meta property="og:image" content="https://cric-10.com/{s}/img/{im(s,'feature.jpg',l)}">' if os.path.exists(f'{s}/img/feature.jpg') else '')
     h=head(l,f"/{s}/",f'{n} – CriC-10',t["tagline"]+" "+t["desc"][:100],ex)
     h+=f'<h1 class="app">{icon(s,"ic0")}{n}</h1>\n<p class="lead">{e(t["tagline"])}</p>\n<p>{e(t["desc"])}</p>\n'
-    if a.get("hero") and os.path.exists(f'{s}/img/feature.jpg'): h+=f'<img class="hero" src="/{s}/img/feature.jpg" alt="{n} – {u["feat"]}" width="1024" height="500">\n'
+    if a.get("hero") and os.path.exists(f'{s}/img/feature.jpg'): h+=f'<img class="hero" src="/{s}/img/{im(s,'feature.jpg',l)}" alt="{n} – {u["feat"]}" width="1024" height="500">\n'
     h+="<ul>\n"+"".join(f"<li>{e(f)}</li>\n" for f in t["feats"])+"</ul>\n"
     w=a.get("wide"); pre="shot" if w else "phone"; dim='width="1200" height="540"' if w else f'width="{a.get("pw",450)}" height="900"'
     alts=t.get("alts") or [f"{a['name']} {u['shot']} {i}" for i in range(1,a["shots"]+1)]
-    h+=f'<div class="shots{" wide" if w else ""}">'+"".join(f'<img src="/{s}/img/{pre}_{i}.jpg" alt="{e(alts[i-1])}" {dim} loading="lazy">' for i in range(1,a["shots"]+1))+"</div>\n"
+    h+=f'<div class="shots{" wide" if w else ""}">'+"".join(f'<img src="/{s}/img/{im(s,f"{pre}_{i}.jpg",l)}" alt="{e(alts[i-1])}" {dim} loading="lazy">' for i in range(1,a["shots"]+1))+"</div>\n"
     h+=f'<h2>{u["get"]}</h2>\n<div class="badges">\n'+"".join(f'<span class="badge">{u["coming"]}<b>{x}</b></span>\n' for x in a["stores"])+'</div>\n'
     h+=f'<p><a href="{u["pre"]}/{s}/privacy.html">{u["priv"]}</a></p>\n'
     m=a["contact"]
@@ -66,7 +68,7 @@ def home(l):
     h=head(l,"/","CriC-10",u["hdesc"])+f'<h1>{u["title"]}</h1>\n<p class="lead">{u["lead"]}</p>\n<p>{u["p"]}</p>\n<h2>{u["apps"]}</h2>\n'
     for s in names:
         a=APPS[s];n=e(a["name"])
-        sh=(f'<img class="shotimg wide" src="/{s}/img/shot_1.jpg" alt="{n} {u["shot"]}" width="1200" height="540" loading="lazy">' if a.get("wide") else f'<img class="shotimg" src="/{s}/img/phone_{a.get("thumb",1)}.jpg" alt="{n} {u["shot"]}" width="{a.get("pw",450)}" height="900" loading="lazy">')
+        sh=(f'<img class="shotimg wide" src="/{s}/img/shot_1.jpg" alt="{n} {u["shot"]}" width="1200" height="540" loading="lazy">' if a.get("wide") else f'<img class="shotimg" src="/{s}/img/{im(s,f"phone_{a.get('thumb',1)}.jpg",l)}" alt="{n} {u["shot"]}" width="{a.get("pw",450)}" height="900" loading="lazy">')
         b="".join(f'<span class="badge">{u["coming"]}<b>{x}</b></span>' for x in a["stores"])
         h+=f'<div class="card appcard">{icon(s,"ic")}<div><h2><a href="{u["pre"]}/{s}/">{n}</a></h2><p>{e(a[l]["tagline"])}</p>{sh}<div class="badges">{b}</div><p><a href="{u["pre"]}/{s}/">{u["disc"].format(n=n)}</a></p></div></div>\n'
     out(l,"index.html",h+foot(l))

@@ -1,5 +1,5 @@
 import { EmailMessage } from "cloudflare:email";
-const APPS = { "3dplop": "3DPlop!", "3dcarsim": "3D CarSim", "audioinvestigator": "AudioInvestigator", "lapinvestigator": "LapInvestigator" };
+const APPS = { "3dplop": "3DPlop!", "3dcarsim": "3D CarSim", "audioinvestigator": "AudioInvestigator", "lapinvestigator": "LapInvestigator", "mycairn": "MyCairn" };
 const clean = (s, n) => String(s || "").replace(/[\r\n\t]+/g, " ").trim().slice(0, n);
 const b64 = (s) => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
 const json = (status, ok) => new Response(JSON.stringify({ ok }), { status, headers: { "content-type": "application/json" } });

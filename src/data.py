@@ -97,3 +97,6 @@ UI={
  p="Compactas, rápidas y bonitas: escribimos el corazón de nuestras aplicaciones en C y mantenemos una capa nativa fina en cada plataforma, para que funcionen con fluidez incluso en teléfonos modestos.",
  hdesc="CriC-10 desarrolla aplicaciones móviles para Android y iPhone (iOS).",last="Última actualización: ",by="{n} de CriC-10. "),
 }
+
+from mycairn import MC
+APPS["mycairn"]=MC
