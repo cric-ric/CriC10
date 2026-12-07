@@ -23,7 +23,17 @@
 <span class="badge">Coming soon<b>Google Play</b></span>
 </div>
 <p><a href="/lapinvestigator/privacy.html">Privacy policy</a></p>
-<p>Contact: <a href="mailto:LapInvestigator@cric-10.com">LapInvestigator@cric-10.com</a></p>
+<h2 id="contact">Contact and support</h2>
+<form class="cform" method="post" action="/api/contact" data-ok="Thank you, your message has been sent. We will answer you by e-mail." data-err="Sorry, the message could not be sent. Please write to LapInvestigator@cric-10.com">
+<input type="hidden" name="app" value="lapinvestigator"><input type="hidden" name="lang" value="en"><input type="hidden" name="t" value="">
+<label class="hp">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<label>Your e-mail<input type="email" name="email" required maxlength="200" autocomplete="email"></label>
+<label>Your name (optional)<input name="name" maxlength="100" autocomplete="name"></label>
+<label>Your message<textarea name="message" required minlength="2" maxlength="5000" rows="5"></textarea></label>
+<button type="submit">Send</button><p class="cres" role="status"></p>
+</form>
+<p class="small">Your e-mail address is used only to answer you and is deleted once your request is handled. Or write directly to <a href="mailto:LapInvestigator@cric-10.com">LapInvestigator@cric-10.com</a>.</p>
+<script src="/contact.js" defer></script>
 </main>
 <footer>© 2026 CriC-10 · <a href="/">Home</a></footer>
 </body></html>

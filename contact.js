@@ -1,0 +1,2 @@
+document.querySelectorAll("form.cform").forEach(f=>{f.t.value=Date.now();f.addEventListener("submit",async ev=>{ev.preventDefault();const r=f.querySelector(".cres"),b=f.querySelector("button");b.disabled=true;r.textContent="…";
+try{const x=await fetch(f.action,{method:"POST",body:new FormData(f)});const j=await x.json();if(j.ok){r.textContent=f.dataset.ok;f.reset();f.t.value=Date.now()}else{r.textContent=f.dataset.err;b.disabled=false}}catch(e){r.textContent=f.dataset.err;b.disabled=false}})});

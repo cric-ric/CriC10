@@ -23,6 +23,17 @@
 <span class="badge">Bientôt disponible<b>Google Play</b></span>
 </div>
 <p><a href="/fr/audioinvestigator/privacy.html">Politique de confidentialité</a></p>
+<h2 id="contact">Contact et assistance</h2>
+<form class="cform" method="post" action="/api/contact" data-ok="Merci, votre message a été envoyé. Nous vous répondrons par e-mail." data-err="Désolé, le message n&#x27;a pas pu être envoyé. Écrivez-nous à audioinvestigator@cric-10.com">
+<input type="hidden" name="app" value="audioinvestigator"><input type="hidden" name="lang" value="fr"><input type="hidden" name="t" value="">
+<label class="hp">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<label>Votre e-mail<input type="email" name="email" required maxlength="200" autocomplete="email"></label>
+<label>Votre nom (facultatif)<input name="name" maxlength="100" autocomplete="name"></label>
+<label>Votre message<textarea name="message" required minlength="2" maxlength="5000" rows="5"></textarea></label>
+<button type="submit">Envoyer</button><p class="cres" role="status"></p>
+</form>
+<p class="small">Votre adresse e-mail sert uniquement à vous répondre et est effacée une fois votre demande traitée. Ou écrivez directement à <a href="mailto:audioinvestigator@cric-10.com">audioinvestigator@cric-10.com</a>.</p>
+<script src="/contact.js" defer></script>
 </main>
 <footer>© 2026 CriC-10 · <a href="/fr/">Accueil</a></footer>
 </body></html>

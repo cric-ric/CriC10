@@ -1,0 +1,10 @@
+{
+  "name": "cric-10",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "send_email": [{ "name": "MAIL", "destination_address": "3dplop@gmail.com" }],
+  "vars": { "TO": "3dplop@gmail.com" },
+  "routes": [{ "pattern": "cric-10.com", "custom_domain": true }],
+  "workers_dev": true
+}
