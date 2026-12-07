@@ -16,7 +16,7 @@ def head(l,path,title,desc,extra=""):
 <html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="stylesheet" href="/style.css">{links}{extra}{JS if l=="en" else ""}</head><body>
+<link rel="icon" type="image/png" href="/3dplop/img/icon.png"><link rel="apple-touch-icon" href="/3dplop/img/icon.png"><link rel="stylesheet" href="/style.css">{links}{extra}{JS if l=="en" else ""}</head><body>
 <header><a class="logo" href="{u["pre"]}/"><img src="/logo.svg" alt="" width="36" height="36">CriC-10</a><div class="lang">{sw}</div><nav>{nav}</nav></header>
 <main>
 '''
@@ -30,7 +30,7 @@ def out(l,path,txt):
     d=("" if l=="en" else l+"/")+path; os.makedirs(os.path.dirname(d) or ".",exist_ok=True); open(d,"w").write(txt)
 def page(s,l):
     a=APPS[s];t=a[l];u=UI[l];n=e(a["name"])
-    ex=(f'<link rel="icon" href="/{s}/img/icon.png">' if os.path.exists(f'{s}/img/icon.png') else '')+(f'<meta property="og:image" content="https://cric-10.com/{s}/img/{im(s,'feature.jpg',l)}">' if os.path.exists(f'{s}/img/feature.jpg') else '')
+    ex=(f'<meta property="og:image" content="https://cric-10.com/{s}/img/{im(s,'feature.jpg',l)}">' if os.path.exists(f'{s}/img/feature.jpg') else '')
     h=head(l,f"/{s}/",f'{n} – CriC-10',t["tagline"]+" "+t["desc"][:100],ex)
     h+=f'<h1 class="app">{icon(s,"ic0")}{n}</h1>\n<p class="lead">{e(t["tagline"])}</p>\n<p>{e(t["desc"])}</p>\n'
     if a.get("hero") and os.path.exists(f'{s}/img/feature.jpg'): h+=f'<img class="hero" src="/{s}/img/{im(s,'feature.jpg',l)}" alt="{n} – {u["feat"]}" width="1024" height="500">\n'
